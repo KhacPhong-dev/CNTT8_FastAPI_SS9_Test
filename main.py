@@ -21,20 +21,20 @@ def get_tickets():
     return tickets_db
 
 @app.post("/tickets")
-def post_ticket(ticket: Ticket ):
+def post_ticket(movie_name:str,room_code:str, quantity:int,status="confirmed" ):
     id=tickets_db[-1]["id"] + 1
     for ticket in tickets_db:
-        if ticket['movie_name']==ticket.movie_name and ticket['room_code']==ticket.room_code:
+        if ticket['movie_name']==movie_name and ticket['room_code']==room_code:
             raise HTTPException(
                 status_code=400,
                 detail="Vé đã tồn tại"
             )
     tickets_db.append({
         "id": id,
-        "movie_name": ticket.movie_name,
-        "room_code": ticket.room_code,
-        "quantity": ticket.quantity,
-        "status": ticket.status
+        "movie_name": movie_name,
+        "room_code": room_code,
+        "quantity": quantity,
+        "status": status
     })
     return {
     "message": "Đặt vé thành công",
